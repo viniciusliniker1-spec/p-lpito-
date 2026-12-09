@@ -163,7 +163,7 @@ export default function SermonWizard() {
 
   return (
     <section className="page page-wizard">
-      <p className="eyebrow">Nova pregação</p>
+      <p className="ceyebrow">Nova pregação</p>
       <h1>Prepare uma pregação expositiva</h1>
       <p className="lede">Primeiro o app pesquisa o texto (original, contexto, costumes e história da interpretação); depois escreve a pregação a partir desse dossiê.</p>
 

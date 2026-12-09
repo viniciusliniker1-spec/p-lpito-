@@ -215,7 +215,7 @@ export const sampleSermon: SermonResponse = {
       verses: "v. 11-16",
       explanation:
         "O filho mais novo pede a parte da herança, e o pai, sem sermão, a reparte. Isso nos ensina algo desconfortável sobre Deus: ele não nos prende. Há um amor que sabe dar espaço, mesmo sabendo o que custará. A liberdade que o pai concede é real, e as consequências também.\n\nO texto não suaviza a descida. Em poucas linhas o rapaz vai de “terra longínqua” a “apascentar porcos”, e a fome chega justamente quando ele já não tem nada. A Escritura sabe falar do pecado sem romantizá-lo: ele promete liberdade e entrega servidão.",
-      originalInsight: "O verbo ἀσώτως (v. 13) descreve alguém que gasta sem conter nada, “sem salvar nada”. O pecado, aqui, é desperdício de vida, antes de ser lista de faltas.",
+      originalInsight: "O advérbio ἀσώτως (v. 13), “dissolutamente”, descreve uma vida sem freio, gasta de forma desregrada. O pecado, aqui, é desperdício de vida, antes de ser lista de faltas.",
       culturalInsight: "Para um judeu, cuidar de porcos e desejar a ração deles é o fundo do poço: a terra gentia, o animal impuro (Lv 11.7). Provavelmente a plateia de Jesus ouviu isso como uma queda completa.",
       illustration: "(Sugestão) Pense em alguém que sai de casa jurando que não precisa de ninguém. O mais doloroso, para quem fica, não é a porta batida: é abrir mão de controlar.",
       applications: [

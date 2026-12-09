@@ -21,7 +21,7 @@ export default function Section({ title, id, collapsible = false, defaultOpen = 
         {collapsible ? (
           <button type="button" className="c-section-toggle" aria-expanded={open} aria-controls={`${sid}-body`} onClick={() => setOpen(!open)}>
             <span>
-              {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+              {eyebrow && <span className="ceyebrow">{eyebrow}</span>}
               {title}
             </span>
             <svg className={`chev ${open ? "open" : ""}`} width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">
@@ -30,7 +30,7 @@ export default function Section({ title, id, collapsible = false, defaultOpen = 
           </button>
         ) : (
           <>
-            {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+            {eyebrow && <span className="ceyebrow">{eyebrow}</span>}
             {title}
           </>
         )}

@@ -9,7 +9,7 @@ export function studyLink(reference: string): string {
 export function InterpretationList({ items }: { items: InterpretationView[] }) {
   if (!items.length) return null;
   return (
-    <div className="stack">
+    <div className="cstack">
       {items.map((it, i) => (
         <article className="note-card" key={i}>
           <h4>{it.tradition}</h4>

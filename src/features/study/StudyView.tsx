@@ -17,7 +17,7 @@ export default function StudyView({ study: s }: { study: StudyResponse }) {
   return (
     <article className="study-view">
       <header className="study-head">
-        <p className="eyebrow">Estudo de versículo</p>
+        <p className="ceyebrow">Estudo de versículo</p>
         <h1>{s.reference}</h1>
       </header>
 
@@ -27,7 +27,7 @@ export default function StudyView({ study: s }: { study: StudyResponse }) {
 
       {s.wordStudy.length > 0 && (
         <Section title="Palavra por palavra" id="st-palavras">
-          <div className="stack">
+          <div className="cstack">
             {s.wordStudy.map((t, i) => (
               <OriginalTermCard key={i} term={t} />
             ))}
@@ -49,7 +49,7 @@ export default function StudyView({ study: s }: { study: StudyResponse }) {
 
       {s.historicalCultural.length > 0 && (
         <Section title="Costumes e contexto histórico" id="st-costumes" collapsible>
-          <div className="stack">
+          <div className="cstack">
             {s.historicalCultural.map((n, i) => (
               <CulturalNoteCard key={i} note={n} />
             ))}
@@ -113,7 +113,7 @@ export default function StudyView({ study: s }: { study: StudyResponse }) {
 
       {s.sermonSeeds.length > 0 && (
         <Section title="Sementes de pregação" id="st-sementes">
-          <div className="stack">
+          <div className="cstack">
             {s.sermonSeeds.map((seed, i) => (
               <article className="note-card seed-card" key={i}>
                 <h4>{seed.title}</h4>

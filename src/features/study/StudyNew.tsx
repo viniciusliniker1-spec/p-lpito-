@@ -92,7 +92,7 @@ export default function StudyNew() {
 
   return (
     <section className="page page-wizard">
-      <p className="eyebrow">Novo estudo</p>
+      <p className="ceyebrow">Novo estudo</p>
       <h1>Estudo de versículo</h1>
       <p className="lede">Palavra por palavra no original, contexto, costumes, história da interpretação e sementes de pregação.</p>
 

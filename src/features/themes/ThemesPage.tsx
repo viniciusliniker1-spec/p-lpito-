@@ -88,7 +88,7 @@ export default function ThemesPage() {
 
   return (
     <section className="page page-themes">
-      <p className="eyebrow">Temas</p>
+      <p className="ceyebrow">Temas</p>
       <h1>Propor temas de pregação</h1>
       <p className="lede">Diga o que você tem em mente e receba propostas de textos, com a ideia central e um achado do original ou dos costumes para cada uma.</p>
 
@@ -176,7 +176,7 @@ export default function ThemesPage() {
         <>
           <div className="results-head">
             <h2 ref={resultsRef} tabIndex={-1}>
-              {proposals.length} propostas
+              {proposals.length} {proposals.length === 1 ? "proposta" : "propostas"}
             </h2>
             <button type="button" className="cbtn cbtn-ghost" onClick={save} disabled={saved === "saving" || saved === "yes"}>
               {saved === "yes" ? "Sugestões salvas" : saved === "saving" ? "Salvando…" : "Salvar sugestões"}

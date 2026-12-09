@@ -28,7 +28,7 @@ export default function SermonView({ sermon: s, passageText = "" }: Props) {
   return (
     <article className="sermon-view">
       <header className="sermon-head">
-        <p className="eyebrow">
+        <p className="ceyebrow">
           {s.reference}
           {s.estimatedMinutes > 0 && ` · cerca de ${Math.round(s.estimatedMinutes)} min`}
         </p>

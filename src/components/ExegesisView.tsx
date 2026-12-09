@@ -56,7 +56,7 @@ export default function ExegesisView({ data }: { data: ExegesisResponse }) {
 
       {data.originalLanguage.length > 0 && (
         <Section title="Termos no original" id="ex-termos" collapsible>
-          <div className="stack">
+          <div className="cstack">
             {data.originalLanguage.map((t, i) => (
               <OriginalTermCard key={i} term={t} />
             ))}
@@ -78,7 +78,7 @@ export default function ExegesisView({ data }: { data: ExegesisResponse }) {
 
       {data.historicalCultural.length > 0 && (
         <Section title="Costumes e contexto histórico" id="ex-costumes" collapsible>
-          <div className="stack">
+          <div className="cstack">
             {data.historicalCultural.map((n, i) => (
               <CulturalNoteCard key={i} note={n} />
             ))}

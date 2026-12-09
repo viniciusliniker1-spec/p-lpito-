@@ -1,0 +1,44 @@
+.pm-root {
+  --pm-scale: 1.2;
+  position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink); font-family: var(--font-serif);
+}
+.pm-bar {
+  display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--rule); background: var(--paper-sunk); flex: none; flex-wrap: wrap;
+}
+.pm-btn {
+  min-height: 48px; min-width: 48px; padding: 0 var(--space-3); border-radius: var(--radius);
+  border: 1px solid var(--rule); background: var(--paper-raised); color: var(--ink);
+  font: 700 var(--text-md) var(--font-sans); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.pm-btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.pm-btn:disabled { opacity: 0.4; }
+.pm-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.pm-spacer { flex: 1; }
+.pm-timer { display: flex; align-items: center; gap: var(--space-2); flex-wrap: nowrap; font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.pm-time { font-size: 1.5rem; font-weight: 700; padding: 0 var(--space-2); border-radius: var(--radius-sm); }
+.pm-time.warn { color: #1a1305; background: #e5b64a; }
+.pm-time.over { color: #fff; background: #b3382f; }
+.pm-target { color: var(--ink-soft); font-size: var(--text-sm); }
+.pm-main { position: relative; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.pm-zone { position: absolute; top: 0; bottom: 0; width: 9%; background: none; border: 0; z-index: 2; cursor: pointer; opacity: 0; }
+.pm-zone.prev { left: 0; } .pm-zone.next { right: 0; }
+.pm-content { padding: var(--space-5) 10% var(--space-7); max-width: 60rem; margin: 0 auto; font-size: calc(1rem * var(--pm-scale)); line-height: 1.5; }
+.pm-eyebrow { font: 700 0.6em var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin: 0 0 0.5em; }
+.pm-content h1 { font-size: 1.5em; line-height: 1.2; margin: 0 0 0.4em; font-weight: 700; }
+.pm-content h2 { font-size: 1.35em; line-height: 1.25; margin: 0 0 0.5em; font-weight: 700; }
+.pm-idea { font-size: 1.25em; font-weight: 600; line-height: 1.35; border-left: 4px solid var(--gold); padding-left: 0.7em; margin: 0.6em 0; }
+.pm-list { margin: 0.4em 0; padding-left: 1.1em; display: grid; gap: 0.45em; }
+.pm-label { display: block; font: 700 0.55em var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 0.9em; }
+.pm-content p { margin: 0 0 0.8em; }
+.pm-ill { font-style: italic; color: var(--ink-soft); }
+.pm-appeal { background: var(--wine-tint); padding: 0.6em 0.8em; border-radius: var(--radius-sm); }
+.pm-nav { display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-top: 1px solid var(--rule); background: var(--paper-sunk); flex: none; align-items: center; }
+.pm-nav .pm-btn { flex: 1; min-height: 56px; font-size: 1.1rem; }
+.pm-count { font: 600 var(--text-sm) var(--font-sans); color: var(--ink-soft); text-align: center; min-width: 4.5em; font-variant-numeric: tabular-nums; }
+.pm-dots { display: flex; gap: 6px; justify-content: center; padding: 6px 0 0; }
+.pm-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); border: 0; padding: 0; }
+.pm-dot.on { background: var(--gold); }
+.pm-missing { padding: var(--space-6); text-align: center; font-family: var(--font-sans); }
+.pm-timer { order: 10; flex-basis: 100%; justify-content: space-between; }

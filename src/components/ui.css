@@ -1,10 +1,8 @@
 /* Componentes de conteúdo do Púlpito: só variáveis de tokens.css. */
 
 /* ───────── básicos ───────── */
-.muted { color: var(--ink-soft); }
-.small { font-size: var(--text-sm); }
-.stack { display: grid; gap: var(--space-3); }
-.eyebrow {
+.cstack { display: grid; gap: var(--space-3); }
+.ceyebrow {
   display: block; font: 600 var(--text-xs)/1.2 var(--font-sans); letter-spacing: 0.1em;
   text-transform: uppercase; color: var(--wine); margin-bottom: var(--space-1);
 }
