@@ -5,5 +5,5 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   base: "./",
   plugins: [react()],
-  test: { environment: "jsdom", include: ["src/**/*.test.ts", "src/**/*.test.tsx", "shared/**/*.test.ts"] }
+  test: { environment: "jsdom", include: ["src/**/*.test.ts", "src/**/*.test.tsx", "shared/**/*.test.ts"], exclude: ["worker/**", "node_modules/**"] }
 });

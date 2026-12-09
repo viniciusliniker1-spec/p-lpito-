@@ -1,0 +1,23 @@
+name = "pulpito-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# O shared/contracts.ts (fora desta pasta) importa "zod": força a mesma cópia
+# (worker/node_modules) para não empacotar duas instâncias do Zod.
+[alias]
+zod = "./node_modules/zod"
+
+[vars]
+AI_ENABLED = "true"
+WEB_RESEARCH_ENABLED = "false"
+MODEL_DEEP = "claude-opus-5-5"
+MODEL_FAST = "claude-opus-5-5"
+MAX_GENERATIONS_PER_DAY = "20"
+GLOBAL_DAILY_OUTPUT_TOKENS = "2000000"
+# Origens autorizadas (CORS), separadas por vírgula. Troque pelo endereço real da PWA.
+ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173"
+
+[[kv_namespaces]]
+binding = "USAGE"
+id = "__KV_ID__"

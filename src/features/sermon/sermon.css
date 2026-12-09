@@ -1,0 +1,38 @@
+.sermon-view { font-family: var(--font-serif); }
+.sermon-head h1 { font: 700 var(--text-2xl)/1.15 var(--font-serif); margin: 0 0 var(--space-2); letter-spacing: -0.01em; }
+.sermon-subtitle { font: italic 400 var(--text-lg)/1.4 var(--font-serif); color: var(--ink-soft); margin: 0 0 var(--space-5); }
+.big-idea { margin: var(--space-5) 0; padding: var(--space-5) 0; border-top: 2px solid var(--wine); border-bottom: 1px solid var(--rule); }
+.big-idea figcaption { font: 600 var(--text-xs) var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--wine); margin-bottom: var(--space-2); }
+.big-idea blockquote { margin: 0; font: 500 1.6rem/1.3 var(--font-serif); color: var(--ink); text-wrap: balance; }
+.sermon-meta { display: grid; gap: var(--space-3); margin: 0; }
+.sermon-meta dt { font: 600 var(--text-xs) var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.sermon-meta dd { margin: 2px 0 0; font-size: var(--text-md); line-height: 1.55; }
+.reading-note { font-style: italic; color: var(--ink-soft); margin: 0 0 var(--space-3); line-height: 1.6; }
+.sermon-point .c-section-title { font-size: 1.4rem; border-bottom: 0; padding-bottom: 0; }
+.sermon-point { padding-top: var(--space-4); border-top: 1px solid var(--rule); }
+.box { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-left: 3px solid var(--rule); background: var(--paper-raised); break-inside: avoid; }
+.box h3, .applications h3, .xrefs h3, .prayer h3 { font: 600 var(--text-xs) var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 var(--space-1); color: var(--ink-soft); }
+.box p, .prayer p { margin: 0; line-height: 1.6; font-size: var(--text-md); }
+.box-original { border-left-color: var(--gold); background: var(--gold-tint); }
+.box-culture { border-left-color: var(--conf-consenso); }
+.box-illustration { border-left-color: var(--ink-faint); font-style: italic; }
+.box-appeal { border-left-color: var(--wine); background: var(--wine-tint); }
+.applications, .xrefs { margin: var(--space-4) 0; }
+.transition { font-style: italic; color: var(--ink-soft); margin: var(--space-4) 0 0; padding-left: var(--space-4); border-left: 1px solid var(--rule); }
+.prayer { margin-top: var(--space-4); }
+.prayer p { font-style: italic; }
+.numbered { list-style: decimal; }
+
+/* abas e página */
+.page-sermon { max-width: var(--content-width); margin: 0 auto; padding: var(--space-4); }
+.page-sermon .back-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: none; font: 600 var(--text-sm) var(--font-sans); }
+.pulpit-link { text-decoration: none; }
+
+@media print {
+  .sermon-view { color: #000; }
+  .big-idea blockquote { font-size: 15pt; }
+  .box, .box-original, .box-appeal { background: transparent; border-left: 2px solid #777; }
+  .xrefs { display: none; }
+  .sermon-point { break-before: page; border-top: 0; }
+  .sermon-point:first-of-type { break-before: auto; }
+}

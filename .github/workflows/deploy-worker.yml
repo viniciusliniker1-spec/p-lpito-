@@ -1,0 +1,81 @@
+name: Deploy Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "worker/**"
+      - "shared/**"
+      - ".github/workflows/deploy-worker.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: worker/package-lock.json
+
+      - name: Instalar dependências do Worker
+        run: npm ci
+
+      # shared/contracts.ts importa "zod" a partir da raiz; instala também as dependências da raiz
+      - name: Instalar dependências da raiz (contratos compartilhados)
+        run: npm ci
+        working-directory: .
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Testes
+        run: npx vitest run
+
+      - name: Gerar wrangler efêmero com o ID do KV
+        env:
+          KV_ID: ${{ secrets.CLOUDFLARE_KV_NAMESPACE_ID }}
+        run: |
+          test -n "$KV_ID" || { echo "::error::Secret CLOUDFLARE_KV_NAMESPACE_ID ausente"; exit 1; }
+          sed "s/__KV_ID__/$KV_ID/" wrangler.toml > wrangler.deploy.toml
+
+      - name: Deploy
+        run: npx wrangler deploy --config wrangler.deploy.toml
+
+      - name: Publicar secrets (valores não são exibidos)
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ACCESS_CODES: ${{ secrets.ACCESS_CODES }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "::error::Secret ANTHROPIC_API_KEY ausente"; exit 1; }
+          printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY --config wrangler.deploy.toml >/dev/null
+          if [ -n "$ACCESS_CODES" ]; then
+            printf '%s' "$ACCESS_CODES" | npx wrangler secret put ACCESS_CODES --config wrangler.deploy.toml >/dev/null
+          else
+            echo "::warning::ACCESS_CODES vazio: o endpoint ficará aberto a qualquer origem permitida."
+          fi
+
+      - name: Smoke test /health
+        run: |
+          SUB=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" \
+            | node -pe 'JSON.parse(require("fs").readFileSync(0,"utf8")).result.subdomain')
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "https://pulpito-api.${SUB}.workers.dev/health" | grep -q '"ok":true'; then echo "Health OK"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::/health não respondeu ok"; exit 1
