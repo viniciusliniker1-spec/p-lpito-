@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 // base relativo: funciona em GitHub Pages (subcaminho) e em domínio próprio.
