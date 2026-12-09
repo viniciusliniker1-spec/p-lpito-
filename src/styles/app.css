@@ -300,3 +300,9 @@ a.lib-title:hover { color: var(--wine); }
 .lib-title-btn { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; font-family: var(--font-serif); }
 .lib-sub { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .proposal { display: flex; flex-direction: column; gap: 4px; padding: var(--space-3); background: var(--paper-sunk); border-radius: var(--radius); }
+
+input[type="range"] { accent-color: var(--wine); padding: 0; }
+@media (max-width: 719px) {
+  .home-action { display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-4); row-gap: 2px; align-items: center; padding: var(--space-4); }
+  .home-action svg { grid-row: span 2; }
+}

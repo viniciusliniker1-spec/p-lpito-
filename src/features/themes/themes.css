@@ -1,0 +1,16 @@
+.page-themes { max-width: var(--content-width); margin: 0 auto; padding: var(--space-4); }
+.page-themes h1 { font: 700 var(--text-2xl)/1.15 var(--font-serif); margin: var(--space-2) 0; }
+.page-themes .lede { color: var(--ink-soft); line-height: 1.6; margin: 0 0 var(--space-5); }
+.theme-results { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+.theme-card { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-raised); padding: var(--space-5); display: grid; gap: var(--space-3); }
+.theme-card h3 { font: 700 var(--text-xl)/1.25 var(--font-serif); margin: 0; }
+.theme-passage { font: 600 var(--text-sm) var(--font-sans); color: var(--wine); margin: 0; letter-spacing: 0.02em; }
+.theme-idea { font: italic 400 var(--text-lg)/1.45 var(--font-serif); margin: 0; }
+.theme-gem { border-left: 3px solid var(--gold); background: var(--gold-tint); padding: var(--space-3) var(--space-4); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.theme-gem p { margin: 4px 0 0; line-height: 1.55; }
+.theme-rationale { margin: 0; color: var(--ink-soft); line-height: 1.6; font-size: var(--text-sm); }
+.theme-tags-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.theme-tag { padding: 3px 10px; border-radius: 999px; background: var(--paper-sunk); font: 600 var(--text-xs) var(--font-sans); color: var(--ink-soft); }
+.theme-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-2); }
+.results-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--space-6); }
+.results-head h2 { font: 600 var(--text-xl) var(--font-serif); margin: 0; }
