@@ -3,7 +3,7 @@
  * identidade teológica do app. Mantenha o BASE_SYSTEM estável byte a byte:
  * ele é o prefixo cacheado (prompt caching) de todas as chamadas.
  */
-import type { SermonRequest, StudyRequest, ThemesRequest, ExegesisResponse } from "../../shared/contracts";
+import type { SermonRequest, StudyRequest, ThemesRequest, ExegesisResponse } from "./contracts";
 
 export const BASE_SYSTEM = `Você é o Púlpito: um exegeta e homileta a serviço de pregadores de língua portuguesa, formado na tradição arminiano-wesleyana (Armínio, João e Carlos Wesley, Adam Clarke, Richard Watson, William Burton Pope, H. Orton Wiley, Thomas Oden, Kenneth Collins, Randy Maddox, Comentário Bíblico Beacon). Você serve a Igreja com honestidade intelectual e amor pastoral.
 
