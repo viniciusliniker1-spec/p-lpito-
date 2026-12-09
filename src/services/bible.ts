@@ -1,4 +1,5 @@
 // CONTRATO (dono: agente app-core). Assinaturas fixas.
+import { IS_ARTIFACT } from "../app/target";
 export interface BibleBook {
   osis: string;        // "John"
   name: string;        // "João"
@@ -251,6 +252,12 @@ function parseBookJson(json: unknown): BookData {
 }
 
 async function fetchBook(osis: string): Promise<BookData> {
+  if (IS_ARTIFACT) {
+    // fetch externo é bloqueado no artefato: os livros vão embutidos (public-artifact/bible).
+    const response = await fetch(`./bible/${osis}.json`);
+    if (!response.ok) throw new Error(LOAD_ERROR);
+    return parseBookJson(await response.json());
+  }
   const url = `${BASE_URL}/${osis}.json`;
   const cache = typeof caches !== "undefined" ? await caches.open(CACHE_NAME).catch(() => null) : null;
   const cached = cache ? await cache.match(url).catch(() => undefined) : undefined;

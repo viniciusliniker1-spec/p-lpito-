@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#f6f1e7"/>
+  <!-- chama -->
+  <path d="M256 84C294 130 316 156 316 190C316 226 289 248 256 248C223 248 196 226 196 190C196 165 214 146 230 128C234 146 243 156 252 160C249 134 249 108 256 84Z" fill="#a87b2f"/>
+  <path d="M256 168C272 186 282 196 282 212C282 228 270 238 256 238C242 238 230 228 230 212C230 198 242 190 256 168Z" fill="#7b2d3b"/>
+  <!-- livro aberto -->
+  <path d="M250 304C214 280 158 274 106 288V398C158 384 214 390 250 414Z" fill="#7b2d3b"/>
+  <path d="M262 304C298 280 354 274 406 288V398C354 384 298 390 262 414Z" fill="#7b2d3b"/>
+  <path d="M126 312C168 304 208 310 236 326M126 340C168 332 208 338 236 354M126 368C168 360 208 366 236 382" fill="none" stroke="#f6f1e7" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <path d="M386 312C344 304 304 310 276 326M386 340C344 332 304 338 276 354M386 368C344 360 304 366 276 382" fill="none" stroke="#f6f1e7" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+  <!-- púlpito: base -->
+  <path d="M180 428H332" stroke="#a87b2f" stroke-width="14" stroke-linecap="round"/>
+</svg>

@@ -4,6 +4,7 @@ import { SETTINGS_EVENT } from "../../app/Layout";
 import { IconEye, IconEyeOff } from "../../app/icons";
 import { getApiBaseUrl, STORAGE_KEYS } from "../../services/api";
 import { BIBLE_ATTRIBUTION } from "../../services/bible";
+import { IS_ARTIFACT } from "../../app/target";
 import { ENDPOINTS } from "../../../shared/contracts";
 
 const THEMES: { id: ThemePreference; label: string }[] = [
@@ -66,47 +67,56 @@ export default function SettingsPage() {
         <h1 className="page-title">Ajustes</h1>
       </header>
 
+      {IS_ARTIFACT ? (
+        <section className="card stack-sm" aria-labelledby="conexao">
+          <h2 id="conexao">Geração com IA</h2>
+          <p style={{ margin: 0 }}>
+            A geração usa a sua assinatura Claude (modelo Sonnet). Na primeira geração, o Claude pede sua permissão.
+          </p>
+        </section>
+      ) : (
       <form className="card stack" onSubmit={save}>
-        <h2>Conexão com a IA</h2>
-        <div className="field">
-          <label htmlFor="api-url">Endereço da API (opcional)</label>
-          <input
-            id="api-url" type="url" inputMode="url" autoComplete="off" autoCapitalize="none" spellCheck={false}
-            value={apiUrl} onChange={(e) => { setApiUrl(e.target.value); setSaved(false); }}
-            placeholder={getApiBaseUrl() || "https://pulpito-api.seu-subdominio.workers.dev"}
-          />
-          <small className="hint">Se vazio, usa o endereço definido na publicação do app.</small>
-        </div>
-        <div className="field">
-          <label htmlFor="access-code">Código de acesso</label>
-          <div className="row" style={{ flexWrap: "nowrap" }}>
+          <h2>Conexão com a IA</h2>
+          <div className="field">
+            <label htmlFor="api-url">Endereço da API (opcional)</label>
             <input
-              id="access-code" className="grow" style={{ width: "auto" }}
-              type={showCode ? "text" : "password"} autoComplete="off" autoCapitalize="none" spellCheck={false}
-              value={code} onChange={(e) => { setCode(e.target.value); setSaved(false); }}
+              id="api-url" type="url" inputMode="url" autoComplete="off" autoCapitalize="none" spellCheck={false}
+              value={apiUrl} onChange={(e) => { setApiUrl(e.target.value); setSaved(false); }}
+              placeholder={getApiBaseUrl() || "https://pulpito-api.seu-subdominio.workers.dev"}
             />
-            <button
-              type="button" className="icon-btn" onClick={() => setShowCode((s) => !s)}
-              aria-label={showCode ? "Ocultar código" : "Mostrar código"} aria-pressed={showCode}
-            >
-              {showCode ? <IconEyeOff size={20} /> : <IconEye size={20} />}
+            <small className="hint">Se vazio, usa o endereço definido na publicação do app.</small>
+          </div>
+          <div className="field">
+            <label htmlFor="access-code">Código de acesso</label>
+            <div className="row" style={{ flexWrap: "nowrap" }}>
+              <input
+                id="access-code" className="grow" style={{ width: "auto" }}
+                type={showCode ? "text" : "password"} autoComplete="off" autoCapitalize="none" spellCheck={false}
+                value={code} onChange={(e) => { setCode(e.target.value); setSaved(false); }}
+              />
+              <button
+                type="button" className="icon-btn" onClick={() => setShowCode((s) => !s)}
+                aria-label={showCode ? "Ocultar código" : "Mostrar código"} aria-pressed={showCode}
+              >
+                {showCode ? <IconEyeOff size={20} /> : <IconEye size={20} />}
+              </button>
+            </div>
+            <small className="hint">Fornecido por quem administra o serviço. Fica salvo só neste aparelho.</small>
+          </div>
+          <div className="row">
+            <button type="submit" className="btn btn-primary">Salvar</button>
+            <button type="button" className="btn" onClick={() => void testConnection()} disabled={test.status === "testing"}>
+              {test.status === "testing" ? "Testando…" : "Testar conexão"}
             </button>
           </div>
-          <small className="hint">Fornecido por quem administra o serviço. Fica salvo só neste aparelho.</small>
-        </div>
-        <div className="row">
-          <button type="submit" className="btn btn-primary">Salvar</button>
-          <button type="button" className="btn" onClick={() => void testConnection()} disabled={test.status === "testing"}>
-            {test.status === "testing" ? "Testando…" : "Testar conexão"}
-          </button>
-        </div>
-        <div aria-live="polite">
-          {saved && test.status === "idle" && <p className="small muted" style={{ margin: 0 }}>Ajustes salvos.</p>}
-          {(test.status === "ok" || test.status === "fail") && (
-            <p className={`notice ${test.status === "ok" ? "notice-gold" : "notice-error"}`} style={{ margin: 0 }}>{test.text}</p>
-          )}
-        </div>
-      </form>
+          <div aria-live="polite">
+            {saved && test.status === "idle" && <p className="small muted" style={{ margin: 0 }}>Ajustes salvos.</p>}
+            {(test.status === "ok" || test.status === "fail") && (
+              <p className={`notice ${test.status === "ok" ? "notice-gold" : "notice-error"}`} style={{ margin: 0 }}>{test.text}</p>
+            )}
+          </div>
+        </form>
+      )}
 
       <section className="card stack" aria-labelledby="aparencia">
         <h2 id="aparencia">Aparência</h2>
@@ -140,7 +150,9 @@ export default function SettingsPage() {
         </p>
         <p className="small muted" style={{ margin: 0 }}>Texto bíblico: {BIBLE_ATTRIBUTION}.</p>
         <p className="small muted" style={{ margin: 0 }}>
-          Seus sermões e estudos ficam salvos apenas neste aparelho. Para gerar conteúdo, o pedido é enviado ao serviço de IA configurado acima; nenhuma conversa é armazenada lá.
+          {IS_ARTIFACT
+            ? "Seus sermões e estudos ficam salvos na sua conta Claude. Para gerar conteúdo, o pedido é enviado ao Claude pela sua assinatura."
+            : "Seus sermões e estudos ficam salvos apenas neste aparelho. Para gerar conteúdo, o pedido é enviado ao serviço de IA configurado acima; nenhuma conversa é armazenada lá."}
         </p>
       </section>
     </section>

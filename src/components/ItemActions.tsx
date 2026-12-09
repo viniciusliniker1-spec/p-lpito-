@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { IS_ARTIFACT } from "../app/target";
 import "./ui.css";
 
 interface Props {
@@ -12,6 +13,7 @@ interface Props {
 
 export default function ItemActions({ favorite, onToggleFavorite, getMarkdown, title, onDelete, extra }: Props) {
   const [msg, setMsg] = useState("");
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
   const flash = (m: string) => {
     setMsg(m);
     window.setTimeout(() => setMsg(""), 2500);
@@ -71,21 +73,38 @@ export default function ItemActions({ favorite, onToggleFavorite, getMarkdown, t
       <button type="button" className="cbtn cbtn-ghost" onClick={async () => flash((await copy()) ? "Copiado como texto." : "Não foi possível copiar.")}>
         Copiar texto
       </button>
-      <button type="button" className="cbtn cbtn-ghost" onClick={share}>
-        Compartilhar
-      </button>
-      <button type="button" className="cbtn cbtn-ghost" onClick={() => window.print()}>
-        Imprimir / PDF
-      </button>
-      <button
-        type="button"
-        className="cbtn cbtn-ghost cbtn-danger"
-        onClick={() => {
-          if (window.confirm("Excluir este item da biblioteca? Esta ação não pode ser desfeita.")) onDelete();
-        }}
-      >
-        Excluir
-      </button>
+      {!IS_ARTIFACT && (
+        <>
+          <button type="button" className="cbtn cbtn-ghost" onClick={share}>
+            Compartilhar
+          </button>
+          <button type="button" className="cbtn cbtn-ghost" onClick={() => window.print()}>
+            Imprimir / PDF
+          </button>
+        </>
+      )}
+      {IS_ARTIFACT && confirmingDelete ? (
+        <>
+          <button type="button" className="cbtn cbtn-ghost cbtn-danger" onClick={onDelete}>
+            Confirmar exclusão
+          </button>
+          <button type="button" className="cbtn cbtn-ghost" onClick={() => setConfirmingDelete(false)}>
+            Cancelar
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="cbtn cbtn-ghost cbtn-danger"
+          onClick={() => {
+            // confirm() é bloqueado no iframe do artefato: confirmação inline.
+            if (IS_ARTIFACT) setConfirmingDelete(true);
+            else if (window.confirm("Excluir este item da biblioteca? Esta ação não pode ser desfeita.")) onDelete();
+          }}
+        >
+          Excluir
+        </button>
+      )}
       <span className="action-msg" role="status" aria-live="polite">
         {msg}
       </span>

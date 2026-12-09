@@ -1,5 +1,6 @@
 import { useEffect, useState, type ComponentType } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { IS_ARTIFACT } from "./target";
 import { apiConfigured } from "../services/api";
 import { IconBible, IconHome, IconLibrary, IconSettings, IconThemes } from "./icons";
 
@@ -54,7 +55,7 @@ export function Layout() {
           ))}
         </nav>
       </header>
-      {!configured && pathname !== "/ajustes" && (
+      {!IS_ARTIFACT && !configured && pathname !== "/ajustes" && (
         <div className="app-notice" role="status">
           A geração com IA ainda não está configurada. <Link to="/ajustes">Configurar em Ajustes</Link>
         </div>

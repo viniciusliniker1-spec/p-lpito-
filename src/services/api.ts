@@ -2,6 +2,9 @@
 import type { z } from "zod";
 import { ApiError, HEADERS, ProgressEvent, type ApiErrorCode } from "../../shared/contracts";
 import { parseSse } from "./sse";
+import { IS_ARTIFACT } from "../app/target";
+import { generateWithSample } from "./artifactPrompt";
+import { getSample } from "./claudeRuntime";
 
 export class PulpitoApiError extends Error {
   constructor(public readonly code: ApiErrorCode | "network" | "not_configured", message: string) {
@@ -38,6 +41,7 @@ export function getApiBaseUrl(): string {
 
 /** true quando VITE_PULPITO_API_URL (ou a URL salva em Ajustes) existe. */
 export function apiConfigured(): boolean {
+  if (IS_ARTIFACT) return true; // a capacidade sample pode resolver depois; o erro aparece ao gerar
   return getApiBaseUrl() !== "";
 }
 
@@ -83,6 +87,11 @@ export async function streamGenerate<T>(
   schema: z.ZodType<T>,
   options: StreamOptions = {}
 ): Promise<T> {
+  if (IS_ARTIFACT) {
+    const sample = await getSample();
+    if (!sample) throw new PulpitoApiError("not_configured", friendlyMessage("not_configured"));
+    return generateWithSample(sample, endpoint, body, schema, options);
+  }
   const base = getApiBaseUrl();
   if (!base) throw new PulpitoApiError("not_configured", friendlyMessage("not_configured"));
 
@@ -168,12 +177,16 @@ const MESSAGES: Record<ApiErrorCode | "network" | "not_configured", string> = {
   not_configured: "Configure o endereço da API em Ajustes."
 };
 
+const ARTIFACT_NOT_CONFIGURED = "Permita que o Púlpito use o Claude para gerar (o pedido aparece na primeira geração).";
+
 function friendlyMessage(code: keyof typeof MESSAGES): string {
+  if (IS_ARTIFACT && code === "not_configured") return ARTIFACT_NOT_CONFIGURED;
   return MESSAGES[code];
 }
 
 /** Mensagem amigável em pt-BR para exibir ao usuário. */
 export function friendlyError(error: unknown): string {
+  if (IS_ARTIFACT && error instanceof PulpitoApiError) return error.message;
   if (error instanceof PulpitoApiError) return MESSAGES[error.code] ?? error.message;
   if (isAbort(error)) return "Geração cancelada.";
   return "Algo deu errado. Tente novamente.";

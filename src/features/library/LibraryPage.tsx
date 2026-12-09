@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { IconChevronDown, IconDownload, IconSearch, IconStar, IconTrash, IconUpload } from "../../app/icons";
+import { IS_ARTIFACT } from "../../app/target";
 import { deleteItem, exportBackup, importBackup, listItems, updateItem, type LibraryItem } from "../../storage/library";
 import { formatDate, itemKindLabel, itemPath, itemSubtitle, itemTitle } from "./itemMeta";
 
@@ -60,6 +61,16 @@ export default function LibraryPage() {
     await refresh();
   }
   async function doExport() {
+    if (IS_ARTIFACT) {
+      // sem download no iframe do artefato: copia o JSON para a área de transferência.
+      try {
+        await navigator.clipboard.writeText(await (await exportBackup()).text());
+        setMessage({ kind: "ok", text: "Backup copiado. Cole em um arquivo de texto e guarde." });
+      } catch {
+        setMessage({ kind: "error", text: "Não foi possível copiar o backup neste navegador." });
+      }
+      return;
+    }
     const blob = await exportBackup();
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -87,7 +98,7 @@ export default function LibraryPage() {
     <section className="page stack">
       <header>
         <h1 className="page-title">Biblioteca</h1>
-        <p className="muted">Tudo fica salvo apenas neste aparelho. Exporte um backup de vez em quando.</p>
+        <p className="muted">{IS_ARTIFACT ? "Tudo fica salvo na sua conta Claude. Copie um backup de vez em quando." : "Tudo fica salvo apenas neste aparelho. Exporte um backup de vez em quando."}</p>
       </header>
 
       <div className="field">
@@ -201,7 +212,7 @@ export default function LibraryPage() {
         <h2 className="eyebrow">Backup</h2>
         <div className="row">
           <button className="btn" onClick={() => void doExport()} disabled={!items || items.length === 0}>
-            <IconDownload size={18} /> Exportar backup
+            <IconDownload size={18} /> {IS_ARTIFACT ? "Copiar backup (JSON)" : "Exportar backup"}
           </button>
           <button className="btn" onClick={() => fileRef.current?.click()}>
             <IconUpload size={18} /> Importar backup
