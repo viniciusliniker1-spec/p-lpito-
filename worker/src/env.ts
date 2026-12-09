@@ -11,7 +11,7 @@ export interface Env {
   USAGE: KVNamespace;
 }
 
-export const DEFAULT_MODEL = "claude-opus-5-5";
+export const DEFAULT_MODEL = "claude-sonnet-5-5";
 export const DEFAULT_ORIGINS = ["http://localhost:5173", "http://localhost:4173"];
 
 export const modelDeep = (env: Env) => env.MODEL_DEEP?.trim() || DEFAULT_MODEL;

@@ -42,7 +42,7 @@ O workflow instala, testa, faz o deploy, publica os secrets (sem imprimir valore
 |---|---|---|
 | `AI_ENABLED` | `true` | `false` desliga a geração (503 `disabled`) |
 | `WEB_RESEARCH_ENABLED` | `false` | Liga a pesquisa web (ferramenta server-side) em exegese e estudo; custa mais tokens e tempo |
-| `MODEL_DEEP` / `MODEL_FAST` | `claude-opus-5-5` | Modelos. Troque por `claude-sonnet-5-5` para gastar cerca de metade |
+| `MODEL_DEEP` / `MODEL_FAST` | `claude-sonnet-5-5` | Modelos. Troque por `claude-opus-5-5` para mais profundidade (cerca do dobro do custo) |
 | `MAX_GENERATIONS_PER_DAY` | `20` | Gerações por instalação por dia UTC (temas = 1, exegese = 1, sermão = 0, estudo = 1; uma pregação completa conta 1) |
 | `GLOBAL_DAILY_OUTPUT_TOKENS` | `2000000` | Teto global diário de tokens de saída (429 `budget_exhausted`) |
 | `ALLOWED_ORIGINS` | localhost | Origens CORS, separadas por vírgula |

@@ -55,4 +55,4 @@ Selos de confiança (`consenso` / `provável` / `debatido`) aparecem em todo ach
 
 ## Custos e proteção
 
-Modelo padrão `claude-opus-5-5` (configurável por `MODEL_DEEP` / `MODEL_FAST`). Proteções: código de acesso (`ACCESS_CODES`, secret), limite diário por instalação, teto global diário de tokens, `AI_ENABLED` como chave geral, CORS restrito, entradas limitadas pelo Zod.
+Modelo padrão `claude-sonnet-5-5` (configurável por `MODEL_DEEP` / `MODEL_FAST`). Proteções: código de acesso (`ACCESS_CODES`, secret), limite diário por instalação, teto global diário de tokens, `AI_ENABLED` como chave geral, CORS restrito, entradas limitadas pelo Zod.

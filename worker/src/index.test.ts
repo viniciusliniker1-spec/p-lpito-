@@ -38,7 +38,7 @@ describe("CORS e rotas", () => {
     const { res, body } = await run(new Request("https://api.test/health"), makeEnv({ ACCESS_CODES: "segredo", ANTHROPIC_API_KEY: "sk-xyz" }));
     expect(res.status).toBe(200);
     const j = JSON.parse(body);
-    expect(j).toMatchObject({ ok: true, aiEnabled: true, webResearch: false, models: { deep: "claude-opus-5-5", fast: "claude-opus-5-5" } });
+    expect(j).toMatchObject({ ok: true, aiEnabled: true, webResearch: false, models: { deep: "claude-sonnet-5-5", fast: "claude-sonnet-5-5" } });
     expect(body).not.toContain("sk-xyz");
     expect(body).not.toContain("segredo");
   });

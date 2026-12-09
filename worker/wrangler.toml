@@ -11,12 +11,12 @@ zod = "./node_modules/zod"
 [vars]
 AI_ENABLED = "true"
 WEB_RESEARCH_ENABLED = "false"
-MODEL_DEEP = "claude-opus-5-5"
-MODEL_FAST = "claude-opus-5-5"
+MODEL_DEEP = "claude-sonnet-5-5"
+MODEL_FAST = "claude-sonnet-5-5"
 MAX_GENERATIONS_PER_DAY = "20"
 GLOBAL_DAILY_OUTPUT_TOKENS = "2000000"
 # Origens autorizadas (CORS), separadas por vírgula. Troque pelo endereço real da PWA.
-ALLOWED_ORIGINS = "http://localhost:5173,http://localhost:4173"
+ALLOWED_ORIGINS = "https://viniciusliniker1-spec.github.io,http://localhost:5173,http://localhost:4173"
 
 [[kv_namespaces]]
 binding = "USAGE"

@@ -27,7 +27,7 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          VITE_PULPITO_API_URL: ${{ vars.PULPITO_API_URL }}
+          VITE_PULPITO_API_URL: ${{ vars.PULPITO_API_URL || 'https://pulpito-api.vinicius-liniker1.workers.dev' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
