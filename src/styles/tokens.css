@@ -1,0 +1,85 @@
+/* Design tokens do Púlpito — definidos pela orquestração. Use SEMPRE as variáveis. */
+:root {
+  /* Papel e tinta: editorial, sóbrio, legível por longos períodos */
+  --paper: #f6f1e7;
+  --paper-raised: #fffdf8;
+  --paper-sunk: #ece4d4;
+  --ink: #1d2230;
+  --ink-soft: #4a5063;
+  --ink-faint: #7c8194;
+  --rule: #d9cfbc;
+
+  /* Acentos: vinho (cruz/chama wesleyana) e ouro envelhecido */
+  --wine: #7b2d3b;
+  --wine-strong: #5e1f2b;
+  --wine-tint: #f3e3e3;
+  --gold: #a87b2f;
+  --gold-tint: #f4ead3;
+
+  /* Confiança das afirmações */
+  --conf-consenso: #2f6b4f;
+  --conf-consenso-bg: #e3f0e8;
+  --conf-provavel: #8a6417;
+  --conf-provavel-bg: #f6edd5;
+  --conf-debatido: #8b3a3a;
+  --conf-debatido-bg: #f5e1df;
+
+  /* Tipografia: serifa para o texto pregado, sans para a interface */
+  --font-serif: "Literata", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-original: "SBL BibLit", "Ezra SIL", "Gentium Plus", "Times New Roman", serif;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.88rem;
+  --text-md: 1rem;
+  --text-lg: 1.18rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --leading: 1.65;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow: 0 1px 2px rgb(29 34 48 / 6%), 0 6px 20px rgb(29 34 48 / 7%);
+  --focus: 0 0 0 3px rgb(123 45 59 / 35%);
+
+  --content-width: 760px;
+  --nav-height: 64px;
+  color-scheme: light;
+}
+
+/* Modo escuro (também usado no Modo Púlpito) */
+:root[data-theme="dark"] {
+  --paper: #14161d;
+  --paper-raised: #1c1f29;
+  --paper-sunk: #0f1116;
+  --ink: #ece6da;
+  --ink-soft: #b9b3a6;
+  --ink-faint: #8a8577;
+  --rule: #2d313d;
+  --wine: #d77a88;
+  --wine-strong: #e898a4;
+  --wine-tint: #3a2026;
+  --gold: #d4ab5e;
+  --gold-tint: #352c1a;
+  --conf-consenso: #7fc8a1;
+  --conf-consenso-bg: #1b3027;
+  --conf-provavel: #e0bd6b;
+  --conf-provavel-bg: #352c16;
+  --conf-debatido: #e79a93;
+  --conf-debatido-bg: #3a1f1e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 35%);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
