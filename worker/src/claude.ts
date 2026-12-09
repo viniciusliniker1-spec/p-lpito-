@@ -11,7 +11,7 @@ import {
   type StudyRequest,
   type ThemesRequest
 } from "../../shared/contracts";
-import { BASE_SYSTEM, exegesisPrompt, researchPrompt, sermonPrompt, studyPrompt, themesPrompt } from "./prompts";
+import { BASE_SYSTEM, exegesisPrompt, researchPrompt, sermonPrompt, studyPrompt, themesPrompt } from "../../shared/prompts";
 import { modelDeep, modelFast, webResearchEnabled, type Env } from "./env";
 
 /* ───────────── Erros ───────────── */
